@@ -18,7 +18,11 @@ class InvoiceItem(InvoiceItemBase, table=True):
         index=True,
         nullable=False,
     )
-    invoice_id: uuid.UUID = Field(foreign_key="invoices.id", nullable=False)
+    invoice_id: uuid.UUID = Field(
+        foreign_key="invoices.id",
+        nullable=False,
+        ondelete="CASCADE",
+    )
 
     invoice: Optional["Invoice"] = Relationship(back_populates="items")
 
@@ -44,4 +48,7 @@ class Invoice(InvoiceBase, table=True):
     )
     created_at: datetime = Field(default_factory=datetime.utcnow, nullable=False)
 
-    items: list[InvoiceItem] = Relationship(back_populates="invoice")
+    items: list[InvoiceItem] = Relationship(
+        back_populates="invoice",
+        cascade_delete=True,
+    )

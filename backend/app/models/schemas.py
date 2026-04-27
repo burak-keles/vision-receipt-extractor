@@ -78,6 +78,36 @@ class InvoiceListResponse(BaseModel):
 
 
 # ---------------------------------------------------------------------------
+# Update Schemas
+# ---------------------------------------------------------------------------
+
+class InvoiceItemUpdate(BaseModel):
+    """Used in PUT /invoices/{id} to update or create a line item."""
+    id: uuid.UUID | None = None  # None = new item to create
+    description: str
+    price: float
+
+
+class InvoiceUpdate(BaseModel):
+    """Request body for PUT /invoices/{id}."""
+    vendor_name: str
+    date: str  # YYYY-MM-DD
+    total_amount: float
+    tax_amount: float
+    currency: str
+    items: list[InvoiceItemUpdate]
+
+
+# ---------------------------------------------------------------------------
+# Models API Schema
+# ---------------------------------------------------------------------------
+
+class ModelsResponse(BaseModel):
+    models: list[str]
+    default: str
+
+
+# ---------------------------------------------------------------------------
 # Error Schema
 # ---------------------------------------------------------------------------
 
